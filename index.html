@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hrushikesh More — Senior Growth Marketer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root{
+  --bg: #06070E;
+  --s1: #0C0E1A;
+  --s2: #101525;
+  --s3: #161D30;
+  --b0: rgba(255,255,255,0.07);
+  --b1: rgba(255,255,255,0.12);
+  --b2: rgba(255,255,255,0.20);
+  --t1: #F2F5FF;
+  --t2: #8290AE;
+  --t3: #424E6A;
+  --in: #6366F1;       /* indigo — single primary accent */
+  --in2: #4F46E5;
+  --ib: rgba(99,102,241,0.10);
+  --ip: rgba(99,102,241,0.25);
+  --gr: #10B981;
+  --grb: rgba(16,185,129,0.10);
+  --grp: rgba(16,185,129,0.28);
+  --am: #F59E0B;
+  --cy: #22D3EE;
+  --fh: 'Outfit',system-ui,sans-serif;
+  --fb: 'Manrope',system-ui,sans-serif;
+  --fm: 'JetBrains Mono',monospace;
+  --r-card: 18px;
+  --r-btn: 10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--fb);background:var(--bg);color:var(--t1);line-height:1.65;overflow-x:hidden}
+::selection{background:rgba(99,102,241,0.28);color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(99,102,241,0.4);border-radius:2px}
+
+/* ─── BG ─── */
+.bg-base{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg-aurora{position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -5%, rgba(99,102,241,0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 90% 95%, rgba(34,211,238,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 5% 80%, rgba(99,102,241,0.04) 0%, transparent 50%);
+  animation:auroraShift 20s ease-in-out infinite alternate}
+@keyframes auroraShift{from{opacity:.7}to{opacity:1;transform:scale(1.04)}}
+.bg-dots{position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size:28px 28px}
+.bg-noise{position:absolute;inset:0;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+  background-size:160px 160px}
+
+/* ─── PROGRESS ─── */
+#bar{position:fixed;top:0;left:0;height:2px;width:0%;z-index:9999;
+  background:linear-gradient(90deg,var(--in),var(--cy));
+  box-shadow:0 0 14px rgba(99,102,241,0.6);transition:width .04s linear}
+
+/* ─── MOUSE GLOW ─── */
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(99,102,241,0.055) 0%,transparent 70%);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity 1s ease}
+#glow.on{opacity:1}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 48px;
+  transition:all .3s ease}
+nav.scrolled{background:rgba(6,7,14,0.92);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--b0)}
+.nl{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nm{width:36px;height:36px;border-radius:9px;
+  background:linear-gradient(135deg,var(--in),var(--in2));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fh);font-weight:800;font-size:13px;color:#fff;
+  box-shadow:0 0 20px rgba(99,102,241,0.35)}
+.nn{font-family:var(--fh);font-weight:700;font-size:15px;color:var(--t1)}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-links a{padding:7px 13px;border-radius:8px;font-size:13px;font-weight:500;
+  color:var(--t2);text-decoration:none;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--t1);background:rgba(255,255,255,0.05)}
+/* More specific selector beats .nav-links a so white text shows correctly */
+.nav-links a.nav-cta,.nav-cta{margin-left:8px;padding:9px 22px;border-radius:var(--r-btn);
+  font-size:13px;font-weight:700;background:linear-gradient(135deg,var(--in),var(--in2));
+  color:#fff !important;text-decoration:none;
+  box-shadow:0 4px 20px rgba(79,70,229,0.4);transition:transform .2s,box-shadow .2s}
+.nav-links a.nav-cta:hover,.nav-cta:hover{color:#fff !important;
+  background:linear-gradient(135deg,var(--in),var(--in2));
+  transform:translateY(-1px);box-shadow:0 8px 30px rgba(79,70,229,0.55)}
+
+/* ─── HERO ─── */
+.hero{position:relative;z-index:3;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:100px 40px 60px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:28px;
+  padding:6px 16px;border-radius:100px;
+  background:var(--ib);border:1px solid var(--ip);
+  font-family:var(--fm);font-size:11px;color:rgba(165,162,255,0.9);
+  letter-spacing:.5px;text-transform:uppercase;animation:fadeUp .5s .05s both}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--gr);
+  box-shadow:0 0 8px var(--gr);animation:bdot 2.4s ease-in-out infinite}
+@keyframes bdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+h1.hh{font-family:var(--fh);font-weight:900;
+  font-size:clamp(42px,6vw,80px);letter-spacing:-2.5px;line-height:1.04;
+  color:var(--t1);margin-bottom:6px;animation:fadeUp .6s .15s both;max-width:900px}
+.role-line{font-family:var(--fh);font-size:clamp(26px,4vw,52px);font-weight:700;
+  letter-spacing:-1.5px;margin-bottom:24px;min-height:1.2em;
+  background:linear-gradient(125deg,#A5B4FC 0%,var(--in) 35%,var(--cy) 75%,#34D399 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:fadeUp .6s .25s both}
+.cbl{-webkit-text-fill-color:rgba(165,162,255,0.8);animation:blink .8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hsub{font-size:clamp(15px,1.6vw,18px);color:var(--t2);line-height:1.78;
+  max-width:600px;margin:0 auto 36px;animation:fadeUp .6s .35s both}
+.hsub strong{color:var(--t1);font-weight:600}
+.hcta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeUp .6s .45s both;margin-bottom:64px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.btn-primary{padding:14px 30px;border-radius:var(--r-btn);font-size:14px;font-weight:700;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--in),var(--in2));color:#fff;
+  box-shadow:0 4px 28px rgba(79,70,229,0.42);transition:all .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(79,70,229,0.62)}
+.btn-outline{padding:14px 30px;border-radius:var(--r-btn);font-size:14px;font-weight:600;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.05);border:1px solid var(--b1);color:var(--t2);transition:all .2s}
+.btn-outline:hover{background:rgba(255,255,255,0.09);color:var(--t1);border-color:var(--b2)}
+
+/* Hero metrics strip */
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);
+  animation:fadeUp .7s .55s both;
+  border:1px solid var(--b0);border-radius:16px;
+  background:rgba(255,255,255,0.025);backdrop-filter:blur(12px);
+  overflow:hidden;width:min(680px,100%);margin:0 auto}
+.hstat{padding:22px 28px;text-align:center;position:relative}
+.hstat+.hstat::before{content:'';position:absolute;left:0;top:18%;height:64%;
+  width:1px;background:var(--b0)}
+.hstat-val{font-family:var(--fh);font-size:clamp(20px,2.2vw,28px);font-weight:800;
+  color:var(--t1);letter-spacing:-0.5px;line-height:1}
+.hstat-lbl{font-size:10px;color:var(--t3);margin-top:6px;font-family:var(--fm);
+  text-transform:uppercase;letter-spacing:0.6px}
+
+/* ─── TICKER ─── */
+.tw{position:relative;z-index:3;overflow:hidden;padding:14px 0;
+  border-top:1px solid var(--b0);border-bottom:1px solid var(--b0);
+  background:rgba(99,102,241,0.025)}
+.tk{display:flex;white-space:nowrap;animation:tkr 48s linear infinite}
+.tk:hover{animation-play-state:paused}
+.tinner{display:flex;flex-shrink:0}
+.tit{display:inline-flex;align-items:center;gap:18px;padding:0 18px;
+  font-family:var(--fm);font-size:10.5px;color:var(--t3);
+  text-transform:uppercase;letter-spacing:1.2px}
+.tsep{color:var(--in);opacity:.6;font-size:8px}
+@keyframes tkr{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── SHARED ─── */
+.wrap{position:relative;z-index:3;max-width:1160px;margin:0 auto;padding:0 48px}
+.sec-head{padding:72px 0 32px}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;
+  font-family:var(--fm);font-size:10.5px;font-weight:600;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--in)}
+.sec-eyebrow::before{content:'';width:20px;height:2px;
+  background:linear-gradient(90deg,var(--in),var(--cy));border-radius:2px}
+.sec-title{font-family:var(--fh);font-size:clamp(28px,3.2vw,42px);font-weight:800;
+  letter-spacing:-1.2px;color:var(--t1);margin-bottom:10px;line-height:1.15}
+.sec-sub{font-size:15.5px;color:var(--t2);max-width:580px;line-height:1.72}
+
+/* ─── ABOUT ─── */
+.about{position:relative;z-index:3;padding:52px 48px;
+  border-top:1px solid var(--b0);border-bottom:1px solid var(--b0);
+  background:rgba(255,255,255,0.015)}
+.about-in{max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.albl{font-family:var(--fm);font-size:9.5px;font-weight:600;letter-spacing:1.4px;
+  text-transform:uppercase;color:var(--in);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px}
+.albl::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--b1),transparent)}
+.atitle{font-family:var(--fh);font-size:16px;font-weight:700;color:var(--t1);margin-bottom:2px}
+.aco{font-size:12.5px;color:var(--t2);margin-bottom:9px}
+.arow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);margin-bottom:5px}
+.adot{width:4px;height:4px;border-radius:50%;background:var(--gr);flex-shrink:0}
+.cgpa{display:inline-block;margin-top:9px;padding:3px 10px;font-family:var(--fm);
+  font-size:10.5px;color:var(--am);background:rgba(245,158,11,0.1);
+  border:1px solid rgba(245,158,11,0.28);border-radius:5px}
+.exp-divider{height:1px;background:var(--b0);margin:18px 0}
+.exp-role-badge{display:inline-flex;align-items:center;gap:5px;margin-bottom:8px;
+  padding:3px 9px;border-radius:100px;font-family:var(--fm);font-size:9.5px;
+  font-weight:600;letter-spacing:.3px;
+  background:var(--grb);border:1px solid var(--grp);color:var(--gr)}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.stag{padding:4px 10px;border-radius:6px;font-family:var(--fm);font-size:10px;
+  color:var(--t3);background:rgba(255,255,255,0.04);border:1px solid var(--b0);
+  transition:all .2s;cursor:default}
+.stag:hover{color:var(--in);border-color:rgba(99,102,241,0.35);
+  background:var(--ib);transform:translateY(-1px)}
+
+/* ─── EXPERTISE ─── */
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ecard{background:var(--s2);border:1px solid var(--b0);border-radius:var(--r-card);
+  padding:26px;transition:all .22s ease;position:relative;overflow:hidden}
+.ecard::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);
+  opacity:0;transition:opacity .25s}
+.ecard:hover{border-color:rgba(99,102,241,0.25);
+  box-shadow:0 0 0 1px rgba(99,102,241,0.08),0 20px 48px rgba(0,0,0,.45);
+  transform:translateY(-3px)}
+.ecard:hover::after{opacity:1}
+.eicon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;margin-bottom:16px;background:var(--ib);border:1px solid var(--ip)}
+.etitle{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--t1);
+  margin-bottom:12px;letter-spacing:-.2px}
+.eitem{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--t2);
+  margin-bottom:6px;line-height:1.5}
+.eidot{width:4px;height:4px;border-radius:50%;background:var(--in);flex-shrink:0;opacity:.8}
+
+/* ─── PERF CARDS ─── */
+.perf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.pcard{background:var(--s2);border:1px solid var(--b0);border-radius:var(--r-card);
+  padding:24px;position:relative;overflow:hidden;transition:all .22s}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--pc,linear-gradient(90deg,var(--in),var(--cy)))}
+.pcard:hover{border-color:rgba(99,102,241,0.22);
+  box-shadow:0 0 0 1px rgba(99,102,241,0.07),0 16px 40px rgba(0,0,0,.4);
+  transform:translateY(-3px)}
+.pcard::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(108deg,transparent 40%,rgba(255,255,255,0.022) 50%,transparent 60%);
+  transform:translateX(-100%);transition:transform .55s ease}
+.pcard:hover::after{transform:translateX(100%)}
+.pval{font-family:var(--fh);font-size:30px;font-weight:800;color:var(--t1);
+  letter-spacing:-0.5px;line-height:1;margin-bottom:0}
+.pval em{display:block;font-style:normal;font-size:12px;font-weight:500;color:var(--t2);
+  font-family:var(--fb);letter-spacing:0;margin-top:5px;font-size:12px}
+.plbl{font-size:13.5px;color:var(--t2);font-weight:500;margin-top:10px;margin-bottom:4px}
+.psub{font-family:var(--fm);font-size:10.5px;color:var(--t3);line-height:1.5}
+.pdelta{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px 9px;
+  border-radius:20px;font-family:var(--fm);font-size:10px;font-weight:600}
+.pd-g{background:var(--grb);color:var(--gr);border:1px solid var(--grp)}
+.pd-b{background:var(--ib);color:#A5B4FC;border:1px solid var(--ip)}
+.pd-a{background:rgba(245,158,11,0.1);color:var(--am);border:1px solid rgba(245,158,11,0.28)}
+
+/* ─── CAMPAIGN HIGHLIGHTS ─── */
+.campaigns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cmp-card{background:var(--s2);border:1px solid var(--b0);border-radius:var(--r-card);
+  padding:26px;transition:all .22s ease;position:relative;overflow:hidden}
+.cmp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--in),var(--cy))}
+.cmp-card:hover{border-color:rgba(99,102,241,0.24);
+  box-shadow:0 0 0 1px rgba(99,102,241,0.08),0 20px 48px rgba(0,0,0,.42);
+  transform:translateY(-3px)}
+.cmp-tag{font-family:var(--fm);font-size:9.5px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;color:var(--in);margin-bottom:10px}
+.cmp-headline{font-family:var(--fh);font-size:30px;font-weight:800;letter-spacing:-1.5px;
+  color:var(--t1);margin-bottom:5px;line-height:1}
+.cmp-sub{font-size:12.5px;color:var(--t2);margin-bottom:20px;line-height:1.55}
+/* CPL bars */
+.cpl-compare{display:flex;flex-direction:column;gap:12px}
+.cpl-row{display:grid;grid-template-columns:68px 1fr 58px;align-items:center;gap:8px}
+.cpl-lbl{font-family:var(--fm);font-size:9.5px;color:var(--t3)}
+.cpl-track{height:8px;background:rgba(255,255,255,0.05);border-radius:100px;overflow:hidden}
+.cpl-fill{height:100%;border-radius:100px;width:0;
+  transition:width 1.3s cubic-bezier(0.34,1.1,0.64,1)}
+.cpl-fill-a{background:linear-gradient(90deg,#EF4444,#F97316)}
+.cpl-fill-b{background:linear-gradient(90deg,var(--in),var(--gr))}
+.cpl-fill.run{width:var(--tw)}
+.cpl-amt{font-family:var(--fh);font-size:13px;font-weight:700;text-align:right;white-space:nowrap}
+.cpl-a-val{color:#F97316}
+.cpl-b-val{color:var(--gr)}
+.cpl-delta{display:inline-flex;align-items:center;gap:5px;margin-top:14px;padding:5px 11px;
+  border-radius:8px;background:var(--grb);border:1px solid var(--grp);
+  font-family:var(--fh);font-size:13px;font-weight:700;color:var(--gr)}
+/* ROI display */
+.roi-split{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  gap:10px;margin-bottom:16px}
+.roi-box{background:rgba(255,255,255,0.04);border:1px solid var(--b0);
+  border-radius:10px;padding:14px 12px;text-align:center}
+.roi-box.roi-main{border-color:rgba(16,185,129,0.22);background:rgba(16,185,129,0.06)}
+.roi-box-val{font-family:var(--fh);font-size:20px;font-weight:800;color:var(--t1);
+  letter-spacing:-0.8px;line-height:1;margin-bottom:3px}
+.roi-box.roi-main .roi-box-val{color:var(--gr);font-size:24px}
+.roi-box-lbl{font-family:var(--fm);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.8px}
+.roi-arr{font-size:18px;color:var(--t3);text-align:center;font-family:var(--fh);font-weight:300}
+.roi-ratio-wrap{margin-top:4px}
+.roi-ratio-label{display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--fm);font-size:9.5px;color:var(--t3);margin-bottom:6px}
+.roi-ratio-label span{color:var(--in);font-weight:600}
+.roi-track{height:6px;background:rgba(255,255,255,0.05);border-radius:100px;overflow:hidden}
+.roi-bar{height:100%;background:linear-gradient(90deg,var(--in),var(--gr));border-radius:100px;
+  width:0;transition:width 1.5s cubic-bezier(0.25,1,0.5,1)}
+.roi-bar.run{width:100%}
+/* Funnel bars */
+.funnel{display:flex;flex-direction:column;gap:10px}
+.fn-row{display:grid;grid-template-columns:82px 1fr 52px;align-items:center;gap:8px}
+.fn-lbl{font-family:var(--fm);font-size:9.5px;color:var(--t3)}
+.fn-track{height:8px;background:rgba(255,255,255,0.05);border-radius:100px;overflow:hidden}
+.fn-fill{height:100%;border-radius:100px;width:0;
+  transition:width 1.2s cubic-bezier(0.34,1.1,0.64,1)}
+.fn-fill.run{width:var(--tw)}
+.fn-val{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--t1);
+  text-align:right;white-space:nowrap}
+
+/* ─── DIVIDER ─── */
+.sdiv{position:relative;z-index:3;display:flex;align-items:center;gap:18px;
+  max-width:1160px;margin:0 auto;padding:0 48px}
+.sdl{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--b0),transparent)}
+.sdn{font-family:var(--fm);font-size:9.5px;color:var(--t3);letter-spacing:1.8px;
+  text-transform:uppercase;white-space:nowrap;padding:5px 14px;
+  background:rgba(255,255,255,0.02);border:1px solid var(--b0);border-radius:20px}
+
+/* ─── GRIDS ─── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.ga{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-bottom:16px}
+
+/* ─── CARDS — clean, no gradient bleed ─── */
+.card{
+  background:var(--s2);              /* solid dark — no transparency tricks */
+  border:1px solid var(--b0);
+  border-radius:var(--r-card);
+  padding:26px;
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+  transition:border-color .22s ease, transform .22s ease, box-shadow .22s ease
+}
+.card:hover{
+  border-color:rgba(99,102,241,0.28);
+  transform:translateY(-4px);
+  box-shadow:
+    0 0 0 1px rgba(99,102,241,0.10),
+    0 24px 60px rgba(0,0,0,.52),
+    0 0 50px rgba(99,102,241,0.05)
+}
+/* Subtle top shimmer line — CSS only, no z-index trick */
+.card-shimmer{position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+  opacity:0;transition:opacity .25s}
+.card:hover .card-shimmer{opacity:1}
+
+.chead{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.pico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;font-family:var(--fm);font-size:11px;font-weight:600;flex-shrink:0;
+  background:var(--ib);color:var(--in);border:1px solid var(--ip)}
+.cbadges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.badge{padding:3px 10px;border-radius:100px;font-size:10px;font-weight:600;letter-spacing:.3px;
+  background:var(--s3);color:var(--t2);border:1px solid var(--b0)}
+.b-live{background:var(--grb);color:var(--gr);border-color:var(--grp);
+  display:inline-flex;align-items:center;gap:5px}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--gr);flex-shrink:0;
+  box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:lr 2.5s ease-out infinite}
+@keyframes lr{0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}70%{box-shadow:0 0 0 6px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+
+.ctitle{font-family:var(--fh);font-size:17px;font-weight:700;color:var(--t1);
+  letter-spacing:-.2px;margin-bottom:9px;line-height:1.3}
+.cdesc{font-size:13px;color:var(--t2);line-height:1.76;margin-bottom:14px;flex:1}
+.cdesc code{font-family:var(--fm);font-size:11px;background:rgba(255,255,255,0.07);
+  padding:1px 6px;border-radius:4px;color:var(--t1)}
+
+.result-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;
+  border-radius:8px;background:var(--grb);border:1px solid var(--grp);margin-bottom:12px}
+.rb-v{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--gr)}
+.rb-l{font-size:12px;color:var(--t2)}
+
+.arch{background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.05);
+  border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.albl2{font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:1.3px;
+  text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.aflow{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.as{padding:3px 8px;border-radius:4px;font-family:var(--fm);font-size:10px;font-weight:500;white-space:nowrap;
+  background:rgba(255,255,255,0.05);color:var(--t2)}
+.as-in{background:var(--ib);color:#A5B4FC}
+.as-gr{background:var(--grb);color:var(--gr)}
+.arr{color:var(--t3);font-size:10px}
+
+.stack{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.tech{padding:3px 8px;background:rgba(255,255,255,0.03);border:1px solid var(--b0);
+  border-radius:5px;font-family:var(--fm);font-size:10px;color:var(--t3);
+  transition:all .15s}
+.tech:hover{color:var(--t2);border-color:var(--b1)}
+
+.clinks{display:flex;gap:8px;margin-top:auto}
+.lb{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+  border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;transition:all .15s}
+.lb-in{background:var(--ib);border:1px solid var(--ip);color:#A5B4FC}
+.lb-in:hover{background:rgba(99,102,241,0.18)}
+.lb-g{background:rgba(255,255,255,0.04);border:1px solid var(--b0);color:var(--t2)}
+.lb-g:hover{background:rgba(255,255,255,0.08);color:var(--t1);border-color:var(--b1)}
+
+/* ─── CONTACT ─── */
+#contact{position:relative;z-index:3;padding:90px 48px;text-align:center}
+.contact-title{font-family:var(--fh);font-size:clamp(30px,4vw,52px);font-weight:900;
+  letter-spacing:-1px;color:var(--t1);margin-bottom:14px;line-height:1.1}
+.contact-sub{font-size:16px;color:var(--t2);line-height:1.8;margin-bottom:36px;
+  max-width:520px;margin-left:auto;margin-right:auto}
+.avail{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;
+  border-radius:100px;background:var(--grb);border:1px solid var(--grp);
+  font-size:13px;font-weight:600;color:var(--gr);margin-bottom:36px;
+  width:fit-content;margin-left:auto;margin-right:auto;text-align:center}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  max-width:680px;margin:0 auto 32px}
+.cc{background:var(--s2);border:1px solid var(--b0);border-radius:var(--r-card);
+  padding:22px;display:flex;flex-direction:column;
+  align-items:center;gap:8px;transition:all .2s;text-align:center}
+.cc:hover{border-color:var(--b1);box-shadow:0 12px 36px rgba(0,0,0,.4)}
+.cc-ico{width:40px;height:40px;border-radius:10px;display:flex;
+  align-items:center;justify-content:center}
+.cc-lbl{font-size:11px;color:var(--t3);font-family:var(--fm)}
+.cc-val{font-size:13px;font-weight:600;color:var(--t1);
+  user-select:text;-webkit-user-select:text;cursor:text;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cc-action{display:inline-flex;align-items:center;gap:4px;margin-top:4px;
+  padding:5px 12px;border-radius:6px;font-size:11.5px;font-weight:600;
+  background:var(--ib);border:1px solid var(--ip);color:#A5B4FC;
+  text-decoration:none;transition:all .15s;cursor:pointer}
+.cc-action:hover{background:rgba(99,102,241,0.18)}
+.btn-resume{padding:14px 32px;border-radius:var(--r-btn);font-size:14px;font-weight:700;
+  text-decoration:none;display:inline-flex;align-items:center;gap:9px;
+  background:linear-gradient(135deg,var(--in),var(--in2));color:#fff;
+  box-shadow:0 4px 28px rgba(79,70,229,0.42);transition:all .2s}
+.btn-resume:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(79,70,229,0.62)}
+
+/* ─── FOOTER ─── */
+footer{position:relative;z-index:3;border-top:1px solid var(--b0);
+  padding:24px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.f-l{font-family:var(--fh);font-size:13.5px;font-weight:700;color:var(--t2)}
+.f-l span{color:var(--in)}
+.f-r{font-family:var(--fm);font-size:10.5px;color:var(--t3)}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ─── RESPONSIVE ─── */
+/* ── TABLET (960px) ── */
+@media(max-width:960px){
+  nav{padding:0 20px;height:58px}
+  .nav-links a:not(.nav-cta){display:none}
+  .nl .nn{font-size:14px}
+  .hero{padding:90px 24px 48px;min-height:auto}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:480px}
+  .hstat{padding:18px 20px}
+  .hstat+.hstat::before{display:none}
+  .about{padding:40px 24px}
+  .about-in{grid-template-columns:1fr}
+  .wrap{padding:0 24px}
+  .exp-grid{grid-template-columns:1fr 1fr}
+  .perf-grid{grid-template-columns:1fr 1fr}
+  .campaigns-grid{grid-template-columns:1fr}
+  .g2,.g3{grid-template-columns:1fr}
+  .sdiv{padding:0 24px}
+  .sec-head{padding:52px 0 24px}
+  #contact{padding:60px 24px}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  footer{padding:20px 24px}
+  .chart-svg-wrap{height:140px}
+}
+
+/* ── MOBILE (640px) ── */
+@media(max-width:640px){
+  nav{padding:0 16px;height:56px}
+  .nav-links a.nav-cta,.nav-cta{padding:8px 16px;font-size:12px}
+  .nl .nn{display:none} /* show only monogram on small screens */
+  .hero{padding:80px 16px 40px}
+  h1.hh{font-size:34px;letter-spacing:-1.5px}
+  .role-line{font-size:22px;letter-spacing:-0.8px}
+  .hsub{font-size:14px;margin-bottom:28px}
+  .hcta{gap:10px;margin-bottom:40px}
+  .btn-primary,.btn-outline{padding:12px 22px;font-size:13px;width:100%;justify-content:center}
+  .hero-stats{grid-template-columns:1fr 1fr;max-width:100%}
+  .hstat{padding:16px 12px}
+  .hstat-val{font-size:22px}
+  .hstat-lbl{font-size:9.5px}
+  .about{padding:32px 16px}
+  .about-in{grid-template-columns:1fr;gap:28px}
+  .exp-grid{grid-template-columns:1fr}
+  .perf-grid{grid-template-columns:1fr}
+  .campaigns-grid{grid-template-columns:1fr}
+  .cpl-row,.fn-row{grid-template-columns:60px 1fr 50px}
+  .roi-split{gap:8px}
+  .g2,.g3,.ga{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  .sdiv{padding:0 16px}
+  .sec-head{padding:44px 0 20px}
+  .sec-title{font-size:26px;letter-spacing:-0.8px}
+  .sec-sub{font-size:14px}
+  .card,.ecard,.pcard{padding:20px}
+  .ctitle{font-size:15px}
+  .cdesc{font-size:12.5px}
+  .pval{font-size:26px}
+  .chart-wrap{padding:18px}
+  .chart-svg-wrap{height:110px;overflow-x:auto}
+  .chart-top{flex-direction:column;gap:10px}
+  #contact{padding:48px 16px}
+  .contact-title{font-size:26px;letter-spacing:-1px}
+  .contact-sub{font-size:14px}
+  .contact-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center;gap:8px;padding:18px 16px}
+  .f-l,.f-r{font-size:12px}
+  .lb{padding:8px 12px;font-size:11.5px;min-height:40px}
+  .btn-resume{width:100%;justify-content:center}
+}
+
+/* ── SMALL PHONES (390px) ── */
+@media(max-width:390px){
+  h1.hh{font-size:30px}
+  .role-line{font-size:19px}
+  .hstat-val{font-size:20px;letter-spacing:-1px}
+  .hstat{padding:14px 10px}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="bg-base">
+  <div class="bg-aurora"></div>
+  <div class="bg-dots"></div>
+  <div class="bg-noise"></div>
+</div>
+<div id="glow"></div>
+<div id="bar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nl" href="#">
+    <div class="nm">HM</div>
+    <span class="nn">Hrushikesh More</span>
+  </a>
+  <div class="nav-links">
+    <a href="#expertise">Expertise</a>
+    <a href="#performance">Results</a>
+    <a href="#agents">Projects</a>
+    <a href="https://github.com/hrushimore5" target="_blank">GitHub</a>
+    <a class="nav-cta" href="#contact">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><div class="bdot"></div>Bengaluru, India</div>
+  <h1 class="hh">Hrushikesh More</h1>
+  <div class="role-line"><span id="typed"></span><span class="cbl">|</span></div>
+  <p class="hsub">4+ years driving revenue growth across <strong>Healthplix</strong> and <strong>Airtribe</strong>. Performance marketing, team leadership, and AI-powered systems that make the entire growth engine measurably faster.</p>
+  <div class="hcta">
+    <a href="#expertise" class="btn-primary">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Explore My Work
+    </a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat">
+      <div class="hstat-val"><span class="cnt" data-val="30" data-pre="&#8377;" data-suf="L+">&#8377;30L+</span></div>
+      <div class="hstat-lbl">Monthly Ad Spend</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val"><span class="cnt" data-val="12" data-suf="x+">12x+</span></div>
+      <div class="hstat-lbl">ROAS Delivered</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val"><span class="cnt" data-val="35" data-suf="%">35%</span></div>
+      <div class="hstat-lbl">MoM Revenue Growth</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val"><span class="cnt" data-val="12" data-suf="+">12+</span></div>
+      <div class="hstat-lbl">Apps Shipped</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="tw">
+  <div class="tk">
+    <div class="tinner">
+      <span class="tit">Senior Growth Marketer <span class="tsep">&#9670;</span></span>
+      <span class="tit">Performance Marketing <span class="tsep">&#9670;</span></span>
+      <span class="tit">Revenue Acceleration <span class="tsep">&#9670;</span></span>
+      <span class="tit">Growth Strategy <span class="tsep">&#9670;</span></span>
+      <span class="tit">Team Building and Leadership <span class="tsep">&#9670;</span></span>
+      <span class="tit">AI Tools and Automation <span class="tsep">&#9670;</span></span>
+      <span class="tit">Content and Campaigns <span class="tsep">&#9670;</span></span>
+      <span class="tit">ROAS 12x Consistently <span class="tsep">&#9670;</span></span>
+      <span class="tit">IIT Madras CGPA 8.5 <span class="tsep">&#9670;</span></span>
+      <span class="tit">4+ Years of Experience <span class="tsep">&#9670;</span></span>
+      <span class="tit">Healthplix and Airtribe <span class="tsep">&#9670;</span></span>
+      <span class="tit">&#8377;30L Monthly Budget <span class="tsep">&#9670;</span></span>
+    </div>
+    <div class="tinner" aria-hidden="true">
+      <span class="tit">Senior Growth Marketer <span class="tsep">&#9670;</span></span>
+      <span class="tit">Performance Marketing <span class="tsep">&#9670;</span></span>
+      <span class="tit">Revenue Acceleration <span class="tsep">&#9670;</span></span>
+      <span class="tit">Growth Strategy <span class="tsep">&#9670;</span></span>
+      <span class="tit">Team Building and Leadership <span class="tsep">&#9670;</span></span>
+      <span class="tit">AI Tools and Automation <span class="tsep">&#9670;</span></span>
+      <span class="tit">Content and Campaigns <span class="tsep">&#9670;</span></span>
+      <span class="tit">ROAS 12x Consistently <span class="tsep">&#9670;</span></span>
+      <span class="tit">IIT Madras CGPA 8.5 <span class="tsep">&#9670;</span></span>
+      <span class="tit">4+ Years of Experience <span class="tsep">&#9670;</span></span>
+      <span class="tit">Healthplix and Airtribe <span class="tsep">&#9670;</span></span>
+      <span class="tit">&#8377;30L Monthly Budget <span class="tsep">&#9670;</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about">
+  <div class="about-in">
+    <div class="reveal">
+      <div class="albl">Experience &nbsp;·&nbsp; 4+ Years</div>
+
+      <!-- Airtribe -->
+      <div class="exp-role-badge">Current</div>
+      <div class="atitle">Senior Growth Marketer</div>
+      <div class="aco">Airtribe &nbsp;·&nbsp; Bengaluru &nbsp;·&nbsp; Aug 2024 to Present</div>
+      <div class="arow"><div class="adot"></div>35% MoM revenue growth alongside sales team</div>
+      <div class="arow"><div class="adot"></div>&#8377;30L+/month budget, ROAS consistently 12x+</div>
+      <div class="arow"><div class="adot"></div>Scaled marketing and sales team 3x</div>
+      <div class="arow"><div class="adot"></div>25% reduction in CAC year over year</div>
+
+      <!-- Divider -->
+      <div class="exp-divider"></div>
+
+      <!-- Healthplix -->
+      <div class="atitle">Associate, Growth and Marketing</div>
+      <div class="aco">Healthplix Technologies &nbsp;·&nbsp; Bengaluru &nbsp;·&nbsp; Aug 2022 to Jul 2024</div>
+      <div class="arow"><div class="adot" style="background:var(--in)"></div>2.5x growth in key revenue metric in 6 months</div>
+      <div class="arow"><div class="adot" style="background:var(--in)"></div>&#8377;15L/month budget managed consistently</div>
+      <div class="arow"><div class="adot" style="background:var(--in)"></div>30% CAC reduction through channel optimisation</div>
+      <div class="arow"><div class="adot" style="background:var(--in)"></div>End-to-end ownership: strategy, ops, and execution</div>
+    </div>
+    <div class="reveal">
+      <div class="albl">Education</div>
+      <div class="atitle">M.S. Management Studies</div>
+      <div class="aco">Indian Institute of Technology, Madras</div>
+      <div class="aco" style="margin-bottom:0">Specialisation in Marketing &nbsp;·&nbsp; 2022</div>
+      <div class="cgpa">CGPA 8.5 / 10</div>
+      <div style="margin-top:16px">
+        <div class="atitle" style="font-size:13px">B.Tech, Electrical Engineering</div>
+        <div class="aco" style="margin-bottom:0">DBATU Maharashtra &nbsp;·&nbsp; 2018</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="albl">Tools and Stack</div>
+      <div class="stags">
+        <span class="stag">Salesforce</span><span class="stag">HubSpot</span>
+        <span class="stag">Meta Ads</span><span class="stag">Google Ads</span>
+        <span class="stag">Claude Code</span><span class="stag">Python</span>
+        <span class="stag">SQL</span><span class="stag">Node.js</span>
+        <span class="stag">Advanced Excel</span><span class="stag">Next.js</span>
+        <span class="stag">GitHub Actions</span><span class="stag">Vercel</span>
+        <span class="stag">n8n</span><span class="stag">Upstash Redis</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<div id="expertise" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow">Core Expertise</div>
+    <div class="sec-title">What I bring to every role</div>
+    <div class="sec-sub">A full-stack growth leader who combines strategic thinking, hands-on execution, and the ability to build systems that scale without adding headcount.</div>
+  </div>
+  <div class="exp-grid reveal">
+    <div class="ecard">
+      <div class="eicon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#6366F1" stroke-width="1.8"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      </div>
+      <div class="etitle">Performance Marketing</div>
+      <div class="eitem"><div class="eidot"></div>Meta and Google Ads at &#8377;30L+/month</div>
+      <div class="eitem"><div class="eidot"></div>ROAS 12x+ consistently delivered</div>
+      <div class="eitem"><div class="eidot"></div>IF/AF campaign architecture and management</div>
+      <div class="eitem"><div class="eidot"></div>CPL optimisation across the full funnel</div>
+    </div>
+    <div class="ecard">
+      <div class="eicon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#6366F1" stroke-width="1.8"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+      </div>
+      <div class="etitle">Revenue Acceleration</div>
+      <div class="eitem"><div class="eidot"></div>35% MoM revenue growth achieved and sustained</div>
+      <div class="eitem"><div class="eidot"></div>25% CAC reduction year over year</div>
+      <div class="eitem"><div class="eidot"></div>Funnel optimisation from awareness to close</div>
+      <div class="eitem"><div class="eidot"></div>Multi-channel attribution and strategy</div>
+    </div>
+    <div class="ecard">
+      <div class="eicon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#6366F1" stroke-width="1.8"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <div class="etitle">Team Building and Leadership</div>
+      <div class="eitem"><div class="eidot"></div>Scaled marketing and sales team 3x</div>
+      <div class="eitem"><div class="eidot"></div>Cross-functional collaboration: founders to ops</div>
+      <div class="eitem"><div class="eidot"></div>Hiring, onboarding, SOP design</div>
+      <div class="eitem"><div class="eidot"></div>Stakeholder management and executive reporting</div>
+    </div>
+    <div class="ecard">
+      <div class="eicon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#6366F1" stroke-width="1.8"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+      </div>
+      <div class="etitle">Growth Strategy and Campaigns</div>
+      <div class="eitem"><div class="eidot"></div>Masterclass campaigns: zero to 6,000 registrations</div>
+      <div class="eitem"><div class="eidot"></div>Influencer and creator partnerships</div>
+      <div class="eitem"><div class="eidot"></div>Landing page strategy and independent execution</div>
+      <div class="eitem"><div class="eidot"></div>CRM and lead pipeline ownership</div>
+    </div>
+    <div class="ecard">
+      <div class="eicon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#6366F1" stroke-width="1.8"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      </div>
+      <div class="etitle">Analytics and Business Intelligence</div>
+      <div class="eitem"><div class="eidot"></div>SQL, Advanced Excel, Python for analysis</div>
+      <div class="eitem"><div class="eidot"></div>Custom BI dashboards and reporting systems</div>
+      <div class="eitem"><div class="eidot"></div>Data Storytelling and Visualisation (Udemy)</div>
+      <div class="eitem"><div class="eidot"></div>Marketing Analytics, University of Virginia</div>
+    </div>
+    <div class="ecard">
+      <div class="eicon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#6366F1" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+      </div>
+      <div class="etitle">AI Tools, Agents and Automation</div>
+      <div class="eitem"><div class="eidot"></div>Claude Code, n8n, Make, Replit proficiency</div>
+      <div class="eitem"><div class="eidot"></div>Built AI agents replacing hours of manual work</div>
+      <div class="eitem"><div class="eidot"></div>Automated reporting, monitoring, and moderation</div>
+      <div class="eitem"><div class="eidot"></div>Custom tools improving team-wide efficiency</div>
+    </div>
+  </div>
+</div>
+
+<!-- PERFORMANCE -->
+<div class="sdiv" style="margin-top:56px"><div class="sdl"></div><div class="sdn">Performance Track Record</div><div class="sdl"></div></div>
+<div id="performance" class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow">By the Numbers</div>
+    <div class="sec-title">Results that compound over time</div>
+    <div class="sec-sub">Real campaign data from Airtribe's PML and BEL programs, Dec 2024 to Mar 2025. Every metric tracked, owned, and improved week over week.</div>
+  </div>
+  <div class="perf-grid">
+    <div class="pcard reveal" style="--pc:linear-gradient(90deg,#6366F1,#22D3EE)">
+      <div class="pval">&#8377;1.5Cr<em> revenue</em></div>
+      <div class="plbl">Generated in January 2025</div>
+      <div class="psub">PML and BEL programs combined</div>
+      <div class="pdelta pd-g">10.05x ROI on spend</div>
+    </div>
+    <div class="pcard reveal" style="--pc:linear-gradient(90deg,#10B981,#22D3EE)">
+      <div class="pval">35%<em> MoM</em></div>
+      <div class="plbl">Revenue Growth Rate</div>
+      <div class="psub">Sustained over multiple months at Airtribe</div>
+      <div class="pdelta pd-g">Collaboration with sales team</div>
+    </div>
+    <div class="pcard reveal" style="--pc:linear-gradient(90deg,#F59E0B,#EF4444)">
+      <div class="pval">25%<em> lower</em></div>
+      <div class="plbl">CAC Reduction</div>
+      <div class="psub">Year over year across all channels</div>
+      <div class="pdelta pd-g">Multi-channel optimisation</div>
+    </div>
+    <div class="pcard reveal" style="--pc:linear-gradient(90deg,#6366F1,#EC4899)">
+      <div class="pval">6,000+</div>
+      <div class="plbl">Registrations Driven</div>
+      <div class="psub">Masterclass landing page, built independently</div>
+      <div class="pdelta pd-a">&#8377;33 CPL on &#8377;2L spend</div>
+    </div>
+    <div class="pcard reveal" style="--pc:linear-gradient(90deg,#10B981,#6366F1)">
+      <div class="pval">&#8377;1,105</div>
+      <div class="plbl">Best CPL Achieved (PML)</div>
+      <div class="psub">Week 14, March 2025</div>
+      <div class="pdelta pd-g">Down from &#8377;1,760 in Dec 2024</div>
+    </div>
+    <div class="pcard reveal" style="--pc:linear-gradient(90deg,#22D3EE,#10B981)">
+      <div class="pval">3x<em> team</em></div>
+      <div class="plbl">Team Scaled at Airtribe</div>
+      <div class="psub">Marketing and sales team grown and led</div>
+      <div class="pdelta pd-b">Hired, onboarded, and managed</div>
+    </div>
+  </div>
+  <!-- Campaign Highlights -->
+  <div class="campaigns-grid reveal">
+
+    <!-- Card 1: CPL Optimization Journey -->
+    <div class="cmp-card">
+      <div class="cmp-tag">PML Campaign &nbsp;&#183;&nbsp; 15 Weeks of Optimisation</div>
+      <div class="cmp-headline">-46% CPL</div>
+      <div class="cmp-sub">Systematically reduced cost per lead through keyword restructure, RSA refresh, and audience segmentation.</div>
+      <div class="cpl-compare">
+        <div class="cpl-row">
+          <div class="cpl-lbl">Dec '24</div>
+          <div class="cpl-track"><div class="cpl-fill cpl-fill-a" style="--tw:100%"></div></div>
+          <div class="cpl-amt cpl-a-val">&#8377;1,760</div>
+        </div>
+        <div class="cpl-row">
+          <div class="cpl-lbl">Mar '25</div>
+          <div class="cpl-track"><div class="cpl-fill cpl-fill-b" style="--tw:54%"></div></div>
+          <div class="cpl-amt cpl-b-val">&#8377;948</div>
+        </div>
+      </div>
+      <div class="cpl-delta">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        &#8377;812 saved per lead acquired
+      </div>
+    </div>
+
+    <!-- Card 2: January Revenue Record -->
+    <div class="cmp-card">
+      <div class="cmp-tag">January 2025 &nbsp;&#183;&nbsp; Best Month on Record</div>
+      <div class="cmp-headline">10.05x ROI</div>
+      <div class="cmp-sub">Highest revenue-to-spend ratio achieved at Airtribe. Combination of PML and BEL programs firing together.</div>
+      <div class="roi-split">
+        <div class="roi-box">
+          <div class="roi-box-val">&#8377;15L</div>
+          <div class="roi-box-lbl">Spend</div>
+        </div>
+        <div class="roi-arr">&#8594;</div>
+        <div class="roi-box roi-main">
+          <div class="roi-box-val">&#8377;1.5Cr</div>
+          <div class="roi-box-lbl">Revenue</div>
+        </div>
+      </div>
+      <div class="roi-ratio-wrap">
+        <div class="roi-ratio-label"><span>10.05x return on every rupee spent</span><span>Jan 2025</span></div>
+        <div class="roi-track"><div class="roi-bar" id="roiBar"></div></div>
+      </div>
+    </div>
+
+    <!-- Card 3: Masterclass Campaign -->
+    <div class="cmp-card">
+      <div class="cmp-tag">AI Builder Masterclass &nbsp;&#183;&nbsp; Owned End to End</div>
+      <div class="cmp-headline">6,000+ Regs</div>
+      <div class="cmp-sub">Built the landing page, ran the ads, and managed the entire campaign independently on a lean &#8377;2L budget.</div>
+      <div class="funnel">
+        <div class="fn-row">
+          <div class="fn-lbl">Ad Spend</div>
+          <div class="fn-track"><div class="fn-fill" style="--tw:100%;background:linear-gradient(90deg,#6366F1,#818CF8)"></div></div>
+          <div class="fn-val">&#8377;2L</div>
+        </div>
+        <div class="fn-row">
+          <div class="fn-lbl">Registrations</div>
+          <div class="fn-track"><div class="fn-fill" style="--tw:88%;background:linear-gradient(90deg,#22D3EE,#67E8F9)"></div></div>
+          <div class="fn-val">6,000+</div>
+        </div>
+        <div class="fn-row">
+          <div class="fn-lbl">Cost per reg</div>
+          <div class="fn-track"><div class="fn-fill" style="--tw:18%;background:linear-gradient(90deg,#10B981,#34D399)"></div></div>
+          <div class="fn-val">&#8377;33</div>
+        </div>
+        <div class="fn-row">
+          <div class="fn-lbl">Customers</div>
+          <div class="fn-track"><div class="fn-fill" style="--tw:10%;background:linear-gradient(90deg,#F59E0B,#FCD34D)"></div></div>
+          <div class="fn-val">14</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AI AGENTS -->
+<div class="sdiv" style="margin-top:64px"><div class="sdl"></div><div class="sdn">01 &nbsp;&#183;&nbsp; AI Agents</div><div class="sdl"></div></div>
+<div class="wrap" id="agents">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow">Autonomous Systems</div>
+    <div class="sec-title">AI agents built to replace manual work</div>
+    <div class="sec-sub">End-to-end agents running in production, triggered by real business events, saving hours of manual effort every week across the team.</div>
+  </div>
+  <div class="g2">
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">RE</div>
+        <div class="cbadges"><span class="badge">AI Agent</span><span class="badge b-live"><div class="ldot"></div>Live</span></div>
+      </div>
+      <div class="ctitle">Refund Email Agent</div>
+      <div class="cdesc">Tag <code>@Hrushikesh</code> in Slack with a student refund request and screenshot. Claude reads the full thread, classifies it as full refund, partial, no refund, or DNP, then posts a structured approval card. Approve it and a formatted email fires from <code>support@airtribe.live</code> via Gmail API. Redis prevents double sends on double click.</div>
+      <div class="arch">
+        <div class="albl2">Agent pipeline</div>
+        <div class="aflow">
+          <span class="as">@mention in Slack</span><span class="arr">&#8594;</span>
+          <span class="as as-in">Claude classifies</span><span class="arr">&#8594;</span>
+          <span class="as">Approval card</span><span class="arr">&#8594;</span>
+          <span class="as as-gr">Gmail API sends</span>
+        </div>
+      </div>
+      <div class="stack">
+        <span class="tech">Node.js</span><span class="tech">Claude AI</span><span class="tech">Slack API</span>
+        <span class="tech">Gmail API</span><span class="tech">Vercel</span><span class="tech">Upstash Redis</span>
+      </div>
+      <div class="clinks">
+        <a href="https://github.com/hrushimore5/refund-email-agent" target="_blank" class="lb lb-g">GitHub</a>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">IG</div>
+        <div class="cbadges"><span class="badge">AI Agent</span><span class="badge b-live"><div class="ldot"></div>Live</span></div>
+      </div>
+      <div class="ctitle">Instagram Comment Moderation Agent</div>
+      <div class="cdesc">Runs at 10 AM IST daily across Airtribe's 3 Instagram accounts. Claude Haiku classifies each comment into 5 categories. Only flagged ones reach Slack with Delete and Ignore buttons that call the Instagram Graph API directly. Saves the team 30 to 60 minutes of moderation every day.</div>
+      <div class="arch">
+        <div class="albl2">Daily pipeline</div>
+        <div class="aflow">
+          <span class="as">GitHub Actions 10 AM</span><span class="arr">&#8594;</span>
+          <span class="as as-in">Claude classifies</span><span class="arr">&#8594;</span>
+          <span class="as as-gr">Slack alert</span><span class="arr">&#8594;</span>
+          <span class="as">IG API action</span>
+        </div>
+      </div>
+      <div class="stack">
+        <span class="tech">Python</span><span class="tech">Claude Haiku</span><span class="tech">Instagram Graph API</span>
+        <span class="tech">GitHub Actions</span><span class="tech">Vercel</span><span class="tech">Redis</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTOMATION -->
+<div class="sdiv" style="margin-top:40px"><div class="sdl"></div><div class="sdn">02 &nbsp;&#183;&nbsp; Automation and Analytics</div><div class="sdl"></div></div>
+<div class="wrap">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow">Tools and Systems</div>
+    <div class="sec-title">Dashboards and pipelines doing the work</div>
+    <div class="sec-sub">Every tool below replaced a manual process the team was doing daily or weekly. All running in production without maintenance.</div>
+  </div>
+  <div class="g3">
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">MC</div>
+        <div class="cbadges"><span class="badge">Automation</span><span class="badge b-live"><div class="ldot"></div>Live</span></div>
+      </div>
+      <div class="ctitle">Masterclass Report Agent</div>
+      <div class="cdesc">Posts performance reports to Slack at 11 AM and 6 PM IST daily. Pulls real-time spend from Meta Ads API and registrations from Metabase. Calculates Meta CPL and Blended CPL. Auto-stops once the workshop goes live so no stale data gets posted.</div>
+      <div class="stack">
+        <span class="tech">Python</span><span class="tech">Meta Ads API</span>
+        <span class="tech">Metabase</span><span class="tech">GitHub Actions</span><span class="tech">Slack</span>
+      </div>
+      <div class="clinks"><a href="https://github.com/hrushimore5/masterclass-report-agent" target="_blank" class="lb lb-g">GitHub</a></div>
+    </div>
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">MA</div>
+        <div class="cbadges"><span class="badge">Dashboard</span><span class="badge b-live"><div class="ldot"></div>Live</span></div>
+      </div>
+      <div class="ctitle">Meta Ads Intelligence Dashboard</div>
+      <div class="cdesc">Full-stack analytics across 2 Airtribe Meta ad accounts. Drill down from campaign to ad level. Built-in insights engine with 12+ rules, anomaly detection via Modified Z-Score, and a budget optimizer. Refreshes every 5 minutes automatically.</div>
+      <div class="stack">
+        <span class="tech">Next.js 14</span><span class="tech">TypeScript</span><span class="tech">Recharts</span>
+        <span class="tech">SWR</span><span class="tech">Meta Ads API</span><span class="tech">Vercel</span>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">YT</div>
+        <div class="cbadges"><span class="badge">Tracker</span><span class="badge b-live"><div class="ldot"></div>Live</span></div>
+      </div>
+      <div class="ctitle">YouTube and Instagram Trackers</div>
+      <div class="cdesc">Slack slash commands that pull YouTube and Instagram analytics on demand and push formatted data to a shared Google Sheet with insight dashboards. Both auto-run every morning so the team always has fresh organic performance data.</div>
+      <div class="stack">
+        <span class="tech">Node.js</span><span class="tech">YouTube API v3</span>
+        <span class="tech">Instagram Graph API</span><span class="tech">Google Sheets</span><span class="tech">Vercel</span>
+      </div>
+    </div>
+  </div>
+  <div class="ga">
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">PML</div>
+        <div class="cbadges"><span class="badge">Analytics</span><span class="badge b-live"><div class="ldot"></div>Live</span></div>
+      </div>
+      <div class="ctitle">PML Ads Intelligence Sheet</div>
+      <div class="cdesc">Google Apps Script dashboard across 2 ad accounts. Refreshes at 11:30 AM and 4 PM IST, posts a today-vs-yesterday Slack summary with alerts. Six tabs covering KPIs, ad performance, targeting, creatives, and 13 prioritized insights with rupee impact estimates. Signal column auto-scores each ad as PAUSE, WATCH, or SCALE.</div>
+      <div class="stack">
+        <span class="tech">Google Apps Script</span><span class="tech">Meta Ads API</span>
+        <span class="tech">Slack API</span><span class="tech">Google Sheets</span>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">GA</div>
+        <div class="cbadges"><span class="badge">API Automation</span></div>
+      </div>
+      <div class="ctitle">Google Ads PML Restructure Scripts</div>
+      <div class="cdesc">Python scripts that restructured a single-adgroup PML campaign into 8 intent-based ad groups via the Google Ads API. Created persona-specific RSAs, migrated 143 keywords, and applied match type strategies across all groups.</div>
+      <div class="result-badge"><div class="rb-v">CPL: &#8377;4,683 to &#8377;875</div><div class="rb-l">in 2 weeks</div></div>
+      <div class="stack">
+        <span class="tech">Python</span><span class="tech">Google Ads API</span><span class="tech">OAuth2</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEB APPS -->
+<div class="sdiv" style="margin-top:40px"><div class="sdl"></div><div class="sdn">03 &nbsp;&#183;&nbsp; Web Applications</div><div class="sdl"></div></div>
+<div class="wrap" id="apps">
+  <div class="sec-head reveal">
+    <div class="sec-eyebrow">Full-Stack Projects</div>
+    <div class="sec-title">Apps and pages built and shipped solo</div>
+    <div class="sec-sub">From masterclass landing pages that drove 6,000+ registrations to analytics dashboards and learning apps. Every project designed, coded, and deployed independently.</div>
+  </div>
+  <div class="g3">
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">AIB</div>
+        <div class="cbadges"><span class="badge">Landing Page</span><span class="badge b-live"><div class="ldot"></div>Live</span></div>
+      </div>
+      <div class="ctitle">AI Builder Masterclass Page</div>
+      <div class="cdesc">Full-stack landing page built independently for Airtribe's AI Builder Masterclass. Registration form, session details, instructor profiles, and countdown timer. Drove thousands of registrations at a fraction of typical agency cost.</div>
+      <div class="result-badge"><div class="rb-v">6,000+ registrations</div><div class="rb-l">&#8377;33 CPL on &#8377;2L spend</div></div>
+      <div class="stack">
+        <span class="tech">Next.js</span><span class="tech">Tailwind CSS</span>
+        <span class="tech">Framer Motion</span><span class="tech">Vercel</span>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">CCZ</div>
+        <div class="cbadges"><span class="badge">Landing Page</span><span class="badge b-live"><div class="ldot"></div>Live</span></div>
+      </div>
+      <div class="ctitle">Claude Code: Zero to Hero Page</div>
+      <div class="cdesc">High-conversion landing page for Airtribe's flagship Claude Code masterclass. Curriculum breakdown, social proof, instructor credibility, countdown timer, and frictionless registration flow. Built and deployed end-to-end without external help.</div>
+      <div class="stack">
+        <span class="tech">Next.js</span><span class="tech">Tailwind CSS</span>
+        <span class="tech">Framer Motion</span><span class="tech">Vercel</span>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">CA</div>
+        <div class="cbadges"><span class="badge">Analytics Dashboard</span><span class="badge b-live"><div class="ldot"></div>Live</span></div>
+      </div>
+      <div class="ctitle">Sales Revenue and Cohort Analysis</div>
+      <div class="cdesc">Interactive cohort analysis dashboard mapping sales revenue against cohort groups. Surfaces retention patterns, revenue per cohort, and conversion drop-off points. Gives the Airtribe team a single view of how revenue compounds across student cohorts over time.</div>
+      <div class="stack">
+        <span class="tech">React</span><span class="tech">Recharts</span><span class="tech">Tailwind CSS</span>
+        <span class="tech">Vercel</span>
+      </div>
+    </div>
+  </div>
+  <div class="ga">
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">KK</div>
+        <div class="cbadges"><span class="badge">EdTech App</span><span class="badge b-live"><div class="ldot"></div>Live</span></div>
+      </div>
+      <div class="ctitle">Kannada Kali, Language Learning App</div>
+      <div class="cdesc">A full 30-day Kannada learning app with vocab cards, grammar notes, conversation practice, daily quizzes, TTS pronunciation, streak tracking, confetti on perfect scores, a Razorpay paywall, and PWA support. SEO-optimised with JSON-LD schema.</div>
+      <div class="stack">
+        <span class="tech">React 19</span><span class="tech">Vite 5</span><span class="tech">Tailwind</span>
+        <span class="tech">Framer Motion</span><span class="tech">Vercel</span><span class="tech">Razorpay</span>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">CR</div>
+        <div class="cbadges"><span class="badge">EdTech Platform</span></div>
+      </div>
+      <div class="ctitle">The Chart Room, TA Masterclass</div>
+      <div class="cdesc">Premium Technical Analysis learning platform with 10 modules, 55 lessons, and 110 quiz questions. Covers candlestick fundamentals through Elliott Wave theory and real trade breakdowns. Module unlock system, per-lesson quizzes, and localStorage progress tracking.</div>
+      <div class="stack">
+        <span class="tech">React 18</span><span class="tech">Vite</span>
+        <span class="tech">React Router v6</span><span class="tech">Tailwind</span><span class="tech">Framer Motion</span>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="card-shimmer"></div>
+      <div class="chead">
+        <div class="pico">SF</div>
+        <div class="cbadges"><span class="badge">D2C Landing Page</span></div>
+      </div>
+      <div class="ctitle">Shreenath Farms, Mango D2C</div>
+      <div class="cdesc">High-conversion D2C landing page for a farm-fresh mango brand. Parallax hero, product cards with cart, sticky purchase bar, and a complete multi-step checkout flow from cart through address, payment, and confirmation.</div>
+      <div class="stack">
+        <span class="tech">Next.js 14</span><span class="tech">Tailwind CSS</span>
+        <span class="tech">Framer Motion</span><span class="tech">Lucide React</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-eyebrow" style="justify-content:center;margin-bottom:14px;position:relative;z-index:3">Get in Touch</div>
+  <div class="contact-title reveal">Ready to connect?</div>
+  <p class="contact-sub reveal">Senior Growth Marketer who bridges strategy, execution, and technology. If you are building something ambitious, I would love to talk.</p>
+  <div class="avail reveal"><div class="bdot"></div>Open to conversations</div>
+  <div class="contact-grid reveal">
+    <div class="cc">
+      <div class="cc-ico" style="background:var(--ib)">
+        <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="#6366F1" stroke-width="1.9"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      </div>
+      <div class="cc-lbl">Email</div>
+      <div class="cc-val">hrushikeshmore5@gmail.com</div>
+      <a href="mailto:hrushikeshmore5@gmail.com" class="cc-action">Open &#8599;</a>
+    </div>
+    <div class="cc">
+      <div class="cc-ico" style="background:var(--ib)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#6366F1"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </div>
+      <div class="cc-lbl">GitHub</div>
+      <div class="cc-val">github.com/hrushimore5</div>
+      <a href="https://github.com/hrushimore5" target="_blank" class="cc-action">Open &#8599;</a>
+    </div>
+    <div class="cc">
+      <div class="cc-ico" style="background:var(--grb)">
+        <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="#10B981" stroke-width="1.9"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      </div>
+      <div class="cc-lbl">Phone</div>
+      <div class="cc-val">+91 77988 83229</div>
+      <a href="tel:+917798883229" class="cc-action">Call &#8599;</a>
+    </div>
+  </div>
+  <a href="https://drive.google.com/drive/folders/1I9YgXn-HPW3p1aWIzxywlls3iCmpR7Li?usp=sharing" target="_blank" class="btn-resume reveal">
+    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+    View Resume
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-l">Hrushikesh More &nbsp;&#183;&nbsp; <span>Senior Growth Marketer</span> &nbsp;&#183;&nbsp; Airtribe, Bengaluru</div>
+  <div class="f-r">Built with Claude Code &nbsp;&#183;&nbsp; June 2026</div>
+</footer>
+
+<script>
+/* PROGRESS + NAV */
+const bar=document.getElementById('bar'),nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  bar.style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+  nav.classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+/* MOUSE GLOW */
+const glow=document.getElementById('glow');
+let gOn=false;
+document.addEventListener('mousemove',e=>{
+  glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';
+  if(!gOn){glow.classList.add('on');gOn=true;}
+},{passive:true});
+
+/* TYPING */
+(function(){
+  const el=document.getElementById('typed');if(!el)return;
+  const roles=['Senior Growth Marketer','Performance Marketing Lead','Revenue Growth Strategist','AI Builder and Automation Expert','Team Leader and Growth Strategist'];
+  let ri=0,ci=0,dir=true;
+  function tick(){
+    if(dir){
+      if(ci<roles[ri].length){el.textContent+=roles[ri][ci++];setTimeout(tick,68);}
+      else setTimeout(()=>{dir=false;tick();},2600);
+    } else {
+      if(ci>0){el.textContent=roles[ri].slice(0,--ci);setTimeout(tick,36);}
+      else{ri=(ri+1)%roles.length;dir=true;setTimeout(tick,380);}
+    }
+  }
+  setTimeout(tick,700);
+})();
+
+/* REVEAL */
+const io=new IntersectionObserver(entries=>{
+  let d=0;entries.forEach(e=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),d);d+=75;io.unobserve(e.target);}
+  });
+},{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* COUNTERS */
+(function(){
+  const ease=t=>1-Math.pow(1-t,3);
+  function run(el){
+    const v=parseFloat(el.dataset.val),dec=parseInt(el.dataset.dec||0);
+    const pre=el.dataset.pre||'',suf=el.dataset.suf||'',dur=1600,s=performance.now();
+    (function t(now){const p=Math.min((now-s)/dur,1);el.textContent=pre+(ease(p)*v).toFixed(dec)+suf;if(p<1)requestAnimationFrame(t);})(performance.now());
+  }
+  const co=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.cnt').forEach(run);co.unobserve(e.target);}});
+  },{threshold:.5});
+  const hs=document.querySelector('.hero-stats');if(hs)co.observe(hs);
+})();
+
+/* CARD TILT — desktop/mouse only */
+if(window.matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.card,.ecard,.pcard').forEach(c=>{
+    c.addEventListener('mousemove',e=>{
+      const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transition='transform .08s ease, border-color .22s, box-shadow .22s';
+      c.style.transform=`translateY(-4px) perspective(900px) rotateX(${-y*3.5}deg) rotateY(${x*3.5}deg)`;
+    });
+    c.addEventListener('mouseleave',()=>{
+      c.style.transition='transform .45s cubic-bezier(0.23,1,0.32,1), border-color .22s, box-shadow .22s';
+      c.style.transform='';
+    });
+  });
+}
+
+/* CAMPAIGN BAR ANIMATIONS */
+(function(){
+  const cg=document.querySelector('.campaigns-grid');
+  if(!cg)return;
+  const co=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        /* stagger each bar slightly */
+        let delay=0;
+        cg.querySelectorAll('.cpl-fill,.fn-fill').forEach(b=>{
+          setTimeout(()=>b.classList.add('run'),delay);
+          delay+=80;
+        });
+        /* ROI bar after a short pause */
+        setTimeout(()=>{
+          const rb=document.getElementById('roiBar');
+          if(rb)rb.classList.add('run');
+        },600);
+        co.unobserve(e.target);
+      }
+    });
+  },{threshold:.25});
+  co.observe(cg);
+})();
+</script>
+</body>
+</html>
